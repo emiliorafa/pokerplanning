@@ -33,7 +33,7 @@
   const slug = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sala';
 
   const DECKS = {
-    fibonacci: { label: 'Fibonacci', cards: ['0', '1', '2', '3', '5', '8', '13', '21', '34', '55', '89', '?', '☕'] },
+    fibonacci: { label: 'Fibonacci', cards: ['1', '2', '3', '5', '8', '13', '?', '☕'] },
     modified: { label: 'Fibonacci modificado', cards: ['0', '½', '1', '2', '3', '5', '8', '13', '20', '40', '100', '?', '☕'] },
     tshirt: { label: 'Camisetas (P/M/G)', cards: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '?', '☕'] },
     powers: { label: 'Potências de 2', cards: ['0', '1', '2', '4', '8', '16', '32', '64', '?', '☕'] },

@@ -45,7 +45,7 @@ PING_SECONDS = 15
 POLL_TIMEOUT = 12  # segundos sem consultar até um navegador em modo de consulta contar como offline
 
 DECKS = {
-    "fibonacci": ["0", "1", "2", "3", "5", "8", "13", "21", "34", "55", "89", "?", "☕"],
+    "fibonacci": ["1", "2", "3", "5", "8", "13", "?", "☕"],  # o time só usa de 1 a 13
     "modified": ["0", "½", "1", "2", "3", "5", "8", "13", "20", "40", "100", "?", "☕"],
     "tshirt": ["XS", "S", "M", "L", "XL", "XXL", "?", "☕"],
     "powers": ["0", "1", "2", "4", "8", "16", "32", "64", "?", "☕"],
@@ -224,6 +224,10 @@ def load_rooms():
         return
     if isinstance(data, dict):
         ROOMS.update(data)
+    # salas criadas antes da mudança do baralho Fibonacci passam a usar o atual
+    for room in ROOMS.values():
+        if isinstance(room, dict) and room.get("deckType") == "fibonacci":
+            room["deck"] = list(DECKS["fibonacci"])
 
 
 def purge_old_rooms():
